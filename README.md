@@ -17,5 +17,5 @@ Dann http://localhost:8000 öffnen. Es gibt keinen Build-Schritt.
 
 - Alle Namen, Anschriften und Kontodaten auf der Seite sind erfunden.
 - Der Vertragsfüller ist ein unabhängiges Werkzeug und kein Produkt der Schleupen SE.
-- Schriften (Atkinson Hyperlegible Next und Mono, Fraunces) liegen in `fonts/`, jeweils mit
+- Schriften (Archivo, Atkinson Hyperlegible Next und Mono) liegen in `fonts/`, jeweils mit
   ihrer SIL Open Font License.

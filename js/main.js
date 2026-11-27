@@ -81,7 +81,7 @@
     const vorlage = document.getElementById('tpl-' + platz.dataset.doc);
     const papier = vorlage.content.firstElementChild.cloneNode(true);
     if (platz.hasAttribute('data-kurz')) {
-      papier.classList.add('papier--kurz');
+      papier.classList.add('seite--kurz');
       $$('[data-lang]', papier).forEach((el) => el.remove());
     }
     platz.appendChild(papier);
@@ -178,7 +178,7 @@
     if (!feld) return;
     const blaetter = $$('.blatt', feld).map(blattBauen);
     const alleFelder = blaetter.flatMap((b) => b.felder);
-    const marke = $('#fertig-marke');
+    const stempel = $('#stempel-start');
     const zeilen = {};
     $$('#quelle [data-q]').forEach((z) => { zeilen[z.dataset.q] = z; });
     const felderZu = (schluessel) => alleFelder.filter((f) => f.dataset.f === schluessel);
@@ -201,7 +201,7 @@
       const w = werte(KUNDEN[0]);
       quelleZeigen(KUNDEN[0]);
       alleFelder.forEach((f) => feldSetzen(f, w[f.dataset.f], false));
-      marke.classList.add('da');
+      stempel.classList.add('gesetzt');
       return;
     }
 
@@ -211,7 +211,7 @@
       while (a.gilt(id)) {
         const k = KUNDEN[nr % KUNDEN.length];
         const w = werte(k);
-        marke.classList.remove('da');
+        stempel.classList.remove('gesetzt');
         alleFelder.forEach(feldLeeren);
         quelleZeigen(k);
         if (!(await a.warte(1100, id))) return;
@@ -226,7 +226,7 @@
           }
           if (zeile) zeilen[zeile].classList.remove('aktiv');
         }
-        marke.classList.add('da');
+        stempel.classList.add('gesetzt');
         if (!(await a.warte(4200, id))) return;
         nr += 1;
       }
@@ -254,6 +254,10 @@
     const zHandTasten = $('#z-hand-tasten'), zHandFelder = $('#z-hand-felder');
     const zToolKlicks = $('#z-tool-klicks'), zToolFelder = $('#z-tool-felder');
     const bHand = $('#b-hand'), bTool = $('#b-tool');
+    [bHand, bTool].forEach((reihe) => { // je Feld ein Kästchen
+      for (let i = 0; i < gesamt; i += 1) reihe.appendChild(document.createElement('i'));
+    });
+    const ankreuzen = (reihe, n) => Array.from(reihe.children).forEach((k, i) => k.classList.toggle('an', i < n));
     const auchFertig = $('#auch-fertig'), status = $('#rennen-status'), knopf = $('#rennen-start');
     const a = ablauf();
     const w = werte(KUNDEN[0]);
@@ -263,7 +267,7 @@
       hand.felder.concat(tool.felder).forEach(feldLeeren);
       zHandTasten.textContent = '0'; zHandFelder.textContent = '0';
       zToolKlicks.textContent = '0'; zToolFelder.textContent = '0';
-      bHand.style.width = '0%'; bTool.style.width = '0%';
+      ankreuzen(bHand, 0); ankreuzen(bTool, 0);
       auchFertig.classList.remove('da');
       status.textContent = '';
     }
@@ -288,7 +292,7 @@
           } else if (!(await tippen([f], w[f.dataset.f], 55, a, id, () => { tasten += 1; zHandTasten.textContent = tasten; }))) return false;
           n += 1;
           zHandFelder.textContent = n;
-          bHand.style.width = (n / gesamt * 100) + '%';
+          ankreuzen(bHand, n);
           if (toolFertig && n < gesamt && n % 3 === 0) {
             status.textContent = 'Rechts ist alles fertig. Links fehlen noch ' + (gesamt - n) + ' Felder.';
           }
@@ -305,7 +309,7 @@
           feldSetzen(f, w[f.dataset.f], true);
           n += 1;
           zToolFelder.textContent = n;
-          bTool.style.width = (n / gesamt * 100) + '%';
+          ankreuzen(bTool, n);
           if (!(await a.warte(50, id))) return false;
         }
         auchFertig.classList.add('da');
@@ -355,6 +359,38 @@
     }, { passive: true });
   })();
 
+  // ───────── PDF-Formular, das sich füllt ─────────
+  (function pdfSchau() {
+    const fenster = $('#pdf-fenster');
+    if (!fenster) return;
+    const blatt = blattBauen($('.blatt', fenster));
+    const stempel = $('#stempel-pdf'), knopf = $('#pdf-nochmal');
+    const w = werte(KUNDEN[0]);
+    if (ruhig) { // Standbild: fertig ausgefüllt
+      blatt.felder.forEach((f) => feldSetzen(f, w[f.dataset.f], false));
+      stempel.classList.add('gesetzt');
+      return;
+    }
+    const a = ablauf();
+    async function los() {
+      const id = a.neu();
+      stempel.classList.remove('gesetzt');
+      blatt.felder.forEach(feldLeeren);
+      if (!(await a.warte(500, id))) return;
+      for (const f of blatt.felder) {
+        if (istHaken(f)) feldSetzen(f, w[f.dataset.f], true);
+        else if (!(await tippen([f], w[f.dataset.f], 22, a, id))) return;
+        if (!(await a.warte(160, id))) return;
+      }
+      stempel.classList.add('gesetzt');
+    }
+    knopf.hidden = false;
+    knopf.addEventListener('click', los);
+    beiSicht(fenster, 0.05, (sichtbar) => { a.ausserSicht = !sichtbar; });
+    if (hatIO) beiSicht(fenster, 0.35, (sichtbar) => { if (sichtbar) los(); }, true);
+    else los();
+  })();
+
   // ───────── Demo ─────────
   (function demo() {
     const feld = $('#demo-feld');
@@ -369,6 +405,17 @@
     const ibanHinweis = $('#iban-hinweis');
     const a = ablauf();
     let gefuellt = false;
+
+    function stempeln(an) { // je Dokument: „Ausgefüllt“ oder, wenn etwas fehlt, „Unvollständig“
+      blaetter.forEach((b) => {
+        const stempel = $('.stempel--dok', b.platz.parentElement);
+        if (!stempel) return;
+        const fehlt = b.felder.some((f) => f.dataset.zustand === 'fehlt');
+        stempel.textContent = fehlt ? 'Unvollständig' : 'Ausgefüllt';
+        stempel.classList.toggle('stempel--mangel', fehlt);
+        stempel.classList.toggle('gesetzt', an);
+      });
+    }
 
     // Beispielkunden als große Knöpfe
     const kundenKnoepfe = KUNDEN.map((k, i) => {
@@ -456,6 +503,7 @@
         $('.demo-blaetter', feld).scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'start' });
         if (!(await a.warte(450, id))) return;
       }
+      stempeln(false);
       alleFelder.forEach(feldLeeren);
       for (const f of alleFelder) {
         feldSetzen(f, w[f.dataset.f], true);
@@ -465,6 +513,7 @@
       knopfFuellen.disabled = false;
       $('span', knopfFuellen).textContent = 'Noch einmal füllen';
       knopfLeeren.hidden = false;
+      stempeln(true);
       melden();
     }
     function nachziehen() { // nach dem ersten Füllen: Änderungen sofort zeigen
@@ -477,6 +526,7 @@
         const alt = istHaken(f) ? f.dataset.wert === 'ja' : (f.dataset.zustand === 'fehlt' ? '' : f.textContent);
         if (neu !== alt) feldSetzen(f, neu, true);
       });
+      stempeln(true);
       melden();
     }
     function kundeLaden(nr) {
@@ -548,6 +598,7 @@
     knopfLeeren.addEventListener('click', () => {
       a.neu();
       gefuellt = false;
+      stempeln(false);
       alleFelder.forEach(feldLeeren);
       knopfLeeren.hidden = true;
       knopfFuellen.disabled = false;
@@ -673,7 +724,7 @@
     }, { rootMargin: '0px 0px -8% 0px' });
     const hoehe = window.innerHeight;
     const versteckt = [];
-    $$('.abschnitt-kopf, .schritt, .art, .karte, .idee, .regler, .frage, .weg li, .sicher-liste li, .haus, .aufruf').forEach((el) => {
+    $$('.ab-kopf, .karte, .idee, .regler, .frage, .weg li, .fakten li, .haus, .aufruf, .pdf-schau, .tabellen-rahmen, .randnotiz').forEach((el) => {
       if (el.getBoundingClientRect().top < hoehe) return; // schon zu sehen: nicht verstecken
       const geschwister = Array.from(el.parentElement.children).indexOf(el);
       el.style.transitionDelay = Math.min(geschwister, 4) * 60 + 'ms';
