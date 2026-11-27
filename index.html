@@ -280,12 +280,12 @@
           <div class="blatt" data-doc="vertrag"></div>
         </figure>
         <figure class="demo-blatt">
-          <figcaption><span class="etikett etikett--pdf">PDF-Formular</span> SEPA-Lastschriftmandat</figcaption>
+          <figcaption><span class="etikett etikett--word">Word-Vorlage</span> SEPA-Lastschriftmandat</figcaption>
           <div class="blatt" data-doc="sepa"></div>
         </figure>
       </div>
     </div>
-    <p class="kleingedrucktes">Diese Vorschau zeigt das Prinzip mit erfundenen Daten. Das richtige Programm schreibt die Werte in Ihre echten Word- und PDF-Dateien. Was Sie hier eintippen, bleibt in Ihrem Browser und wird nirgendwohin geschickt.</p>
+    <p class="kleingedrucktes">Diese Vorschau zeigt das Prinzip mit erfundenen Daten. Das richtige Programm schreibt die Werte in Ihre echten Word-Vorlagen. Was Sie hier eintippen, bleibt in Ihrem Browser und wird nirgendwohin geschickt.</p>
   </div>
 </section>
 
@@ -717,19 +717,19 @@
 </template>
 
 <template id="tpl-sepa">
-  <div class="papier papier--pdf">
+  <div class="papier">
     <p class="papier-firma">Stadtwerke Beispielstadt GmbH</p>
     <p class="papier-titel">SEPA-Lastschriftmandat</p>
-    <dl class="papier-zeilen papier-zeilen--pdf">
-      <div><dt>Mandatsreferenz</dt><dd><span class="f" data-f="vertragsnummer" data-art="pdf" data-ph=""></span></dd></div>
-      <div><dt>Kontoinhaber</dt><dd><span class="f" data-f="kontoinhaber" data-art="pdf" data-ph=""></span></dd></div>
-      <div data-lang><dt>Straße und Hausnummer</dt><dd><span class="f" data-f="strasse" data-art="pdf" data-ph=""></span></dd></div>
-      <div data-lang><dt>PLZ und Ort</dt><dd><span class="f" data-f="plz_ort" data-art="pdf" data-ph=""></span></dd></div>
-      <div><dt>IBAN</dt><dd><span class="f" data-f="iban" data-art="pdf" data-ph=""></span></dd></div>
-      <div data-lang><dt>Bank</dt><dd><span class="f" data-f="bank" data-art="pdf" data-ph=""></span></dd></div>
-      <div data-lang><dt>Ort, Datum</dt><dd><span class="f" data-f="ort_datum" data-art="pdf" data-ph=""></span></dd></div>
+    <dl class="papier-zeilen papier-zeilen--gestapelt">
+      <div><dt>Mandatsreferenz</dt><dd><span class="f" data-f="vertragsnummer" data-art="ph" data-ph="{{ Vertragsnummer }}"></span></dd></div>
+      <div><dt>Kontoinhaber</dt><dd><span class="f" data-f="kontoinhaber" data-art="ph" data-ph="{{ Kontoinhaber }}"></span></dd></div>
+      <div data-lang><dt>Anschrift</dt><dd><span class="f" data-f="strasse" data-art="ph" data-ph="{{ Strasse }}"></span>, <span class="f" data-f="plz" data-art="ph" data-ph="{{ PLZ }}"></span> <span class="f" data-f="ort" data-art="ph" data-ph="{{ Ort }}"></span></dd></div>
+      <div><dt>IBAN</dt><dd><span class="f" data-f="iban" data-art="ph" data-ph="{{ IBAN }}"></span></dd></div>
+      <div data-lang><dt>Kreditinstitut</dt><dd><span class="f" data-f="bank" data-art="ph" data-ph="{{ Bank }}"></span></dd></div>
     </dl>
-    <p class="papier-fuss" data-lang><span class="f" data-f="lastschrift" data-art="haken"><span class="kasten"></span></span> Ich ermächtige den Zahlungsempfänger, Zahlungen von meinem Konto mittels Lastschrift einzuziehen.</p>
+    <p class="papier-fuss" data-lang>Ich ermächtige die Stadtwerke Beispielstadt GmbH, Zahlungen von meinem Konto mittels Lastschrift einzuziehen.</p>
+    <p class="papier-fuss" data-lang>Beispielstadt, den <span class="f" data-f="datum" data-art="ph" data-ph="{{ Datum }}"></span></p>
+    <div class="papier-unterschrift" data-lang><span>Unterschrift Kontoinhaber</span></div>
   </div>
 </template>
 

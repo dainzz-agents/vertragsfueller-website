@@ -327,14 +327,32 @@
 
   // ───────── Feldarten: Vorlage ⇄ ausgefüllt ─────────
   (function arten() {
-    const liste = $('#arten');
-    if (!liste || ruhig || !hatIO) return; // dann stehen Vorlage und Ergebnis einfach nebeneinander
-    liste.classList.add('wartet');
-    beiSicht(liste, 0.3, (sichtbar) => {
-      if (!sichtbar) return;
-      liste.classList.remove('wartet');
-      liste.classList.add('da');
-    }, true);
+    const karten = $$('#arten .art');
+    if (!karten.length || ruhig || !hatIO) return; // dann stehen Vorlage und Ergebnis einfach nebeneinander
+    const zeigen = (karte) => {
+      if (!karte.classList.contains('wartet')) return;
+      karte.classList.remove('wartet');
+      karte.classList.add('gezeigt');
+    };
+    const io = new IntersectionObserver((eintraege) => {
+      eintraege.forEach((e) => { if (e.isIntersecting) { zeigen(e.target); io.unobserve(e.target); } });
+    }, { threshold: 0.5 });
+    karten.forEach((karte) => {
+      const links = karte.getBoundingClientRect().left;
+      const spalte = karten.filter((k) => k.offsetTop === karte.offsetTop && k.getBoundingClientRect().left < links).length;
+      karte.style.setProperty('--verz', (spalte * 0.25) + 's');
+      karte.classList.add('wartet');
+      io.observe(karte);
+    });
+    // Sicherheitsnetz, falls der Beobachter einmal nicht meldet
+    let geplant = 0;
+    window.addEventListener('scroll', () => {
+      if (geplant) return;
+      geplant = setTimeout(() => {
+        geplant = 0;
+        karten.forEach((karte) => { if (karte.getBoundingClientRect().top < window.innerHeight * 0.7) zeigen(karte); });
+      }, 300);
+    }, { passive: true });
   })();
 
   // ───────── Demo ─────────
