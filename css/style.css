@@ -247,14 +247,17 @@ h3 { font-size: 1.6rem; line-height: 1.08; letter-spacing: 0; }
 @media (min-width: 62rem) {
   html { scroll-padding-top: 5.5rem; }
   .kopf { position: sticky; top: 0; z-index: 30; }
-  .kopf-innen { grid-template-columns: auto 1fr auto auto; gap: 1.5rem; }
+  .kopf-innen { grid-template-columns: auto 1fr auto; gap: 1.5rem; }
   .marke, .thema-knopf { grid-area: auto; }
   .marke { font-size: 1.5rem; }
   .thema-knopf { padding-inline: .8rem; }
   .haupt-nav { grid-area: auto; display: flex; justify-content: flex-end; gap: .25rem; border: 0; }
   .haupt-nav a { border: 0; padding: .2rem .8rem; }
+}
+@media (min-width: 70rem) {
+  .kopf-innen { grid-template-columns: auto 1fr auto auto; }
   .nur-schmal { display: none !important; }
-  .kopf-cta { display: inline-flex; }
+  .kopf-cta { display: inline-flex; white-space: nowrap; }
 }
 
 /* ───────── Start ───────── */
@@ -575,6 +578,7 @@ textarea { display: block; font-family: var(--mono); font-size: 1.125rem; line-h
 .demo-status.gut { border: 1px solid var(--tinte); border-left-width: 10px; }
 .demo-status.warn { border: 2px dashed var(--tinte); background: repeating-linear-gradient(45deg, var(--signal-blass) 0 8px, transparent 8px 16px); }
 .demo-blaetter { display: grid; gap: 2rem; min-width: 0; }
+.demo-blaetter .seite { font-size: clamp(1rem, 2.9cqw, 1.125rem); }
 @media (min-width: 64rem) { .demo { grid-template-columns: 23rem minmax(0, 1fr); gap: 2.5rem; align-items: start; } }
 
 /* ───────── 05 Daten ───────── */

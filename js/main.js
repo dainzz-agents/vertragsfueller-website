@@ -724,7 +724,7 @@
     }, { rootMargin: '0px 0px -8% 0px' });
     const hoehe = window.innerHeight;
     const versteckt = [];
-    $$('.ab-kopf, .karte, .idee, .regler, .frage, .weg li, .fakten li, .haus, .aufruf, .pdf-schau, .tabellen-rahmen, .randnotiz').forEach((el) => {
+    $$('.ab-kopf, .gruppe, .idee, .regler, .frage, .weg li, .fakten li, .haus, .aufruf, .pdf-schau, .tabellen-rahmen, .randnotiz').forEach((el) => {
       if (el.getBoundingClientRect().top < hoehe) return; // schon zu sehen: nicht verstecken
       const geschwister = Array.from(el.parentElement.children).indexOf(el);
       el.style.transitionDelay = Math.min(geschwister, 4) * 60 + 'ms';
