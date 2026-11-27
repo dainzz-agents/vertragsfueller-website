@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'self'">
+<title>Vertragsfüller – Verträge füllen sich selbst aus</title>
+<meta name="description" content="Der Vertragsfüller trägt Kundendaten automatisch in Word-Vorlagen und PDF-Formulare ein. Für Stadtwerke, die mit Schleupen.CS arbeiten.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Vertragsfüller – Verträge füllen sich selbst aus">
+<meta property="og:description" content="Kundendaten automatisch in Word-Vorlagen und PDF-Formulare eintragen. Ohne Abtippen, auf Ihrem eigenen Rechner.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script src="js/thema.js"></script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-pfeil" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-sonne" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-mond" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-start" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-nochmal" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8M4 4v5h5"/></symbol>
+  <symbol id="i-schloss" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-offline" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .7-7.9A6 6 0 0 0 6.3 9.2 4.5 4.5 0 0 0 7 18z"/><path d="M4 4l16 16"/></symbol>
+  <symbol id="i-blatt" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="i-tabelle" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M3 14.5h18M9 5v14"/></symbol>
+  <symbol id="i-klemmbrett" viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V3h6v2M9 11h6M9 15h4"/></symbol>
+  <symbol id="i-tastatur" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+  <symbol id="i-stecker" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-kette" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-idee" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.3 1 2.1h5c0-.8.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-auge-zu" viewBox="0 0 24 24"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><path d="M4 4l16 16"/></symbol>
+</svg>
+
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="kopf">
+  <div class="rahmen kopf-innen">
+    <a class="marke" href="#oben" aria-label="Vertragsfüller, zum Seitenanfang">
+      <svg class="marke-bild" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="3" width="26" height="34" rx="4" class="mb-blatt"/><rect x="12" y="10" width="16" height="3" rx="1.5" class="mb-zeile"/><rect x="12" y="17" width="16" height="5" rx="2" class="mb-marker"/><rect x="12" y="26" width="10" height="3" rx="1.5" class="mb-zeile"/></svg>
+      <span>Vertragsfüller</span>
+    </a>
+    <nav class="haupt-nav" aria-label="Auf dieser Seite">
+      <a href="#ablauf">So geht’s</a>
+      <a href="#demo">Ausprobieren</a>
+      <a href="#rechner">Rechner</a>
+      <a href="#fragen">Fragen</a>
+      <a href="#ideen">Ideen</a>
+      <a href="#start" class="nur-schmal">Loslegen</a>
+    </nav>
+    <button class="thema-knopf" id="thema" type="button" aria-label="Farben umschalten: hell oder dunkel">
+      <svg class="icon nur-hell" aria-hidden="true"><use href="#i-mond"/></svg>
+      <svg class="icon nur-dunkel" aria-hidden="true"><use href="#i-sonne"/></svg>
+      <span class="nur-hell">Dunkel</span><span class="nur-dunkel">Hell</span>
+    </button>
+    <a class="knopf knopf--klein kopf-cta" href="#start">Nächster Schritt</a>
+  </div>
+</header>
+
+<main id="inhalt">
+
+<!-- ───────────── Start ───────────── -->
+<section class="start" id="oben">
+  <div class="rahmen start-raster">
+    <div class="start-text">
+      <p class="dachzeile">Für Stadtwerke, die mit Schleupen.CS arbeiten</p>
+      <h1>Der Vertrag füllt sich <em class="marker">selbst</em> aus.</h1>
+      <p class="vorspann">Name, Anschrift, IBAN, Tarif: Der Vertragsfüller trägt die Kundendaten in Ihre Word-Vorlagen und PDF-Formulare ein. Niemand muss mehr Feld für Feld von einem Fenster ins andere abtippen.</p>
+      <div class="knopf-reihe">
+        <a class="knopf" href="#demo">Selbst ausprobieren <svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+        <a class="knopf knopf--zweit" href="#rechner">Zeit ausrechnen</a>
+      </div>
+      <ul class="haken-liste">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Ihre Vorlagen bleiben, wie sie sind</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Vertrag und SEPA-Mandat in einem Durchgang</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Kundendaten bleiben auf Ihrem Rechner</li>
+      </ul>
+    </div>
+
+    <div class="start-bild">
+      <p class="sr-only">Bewegtes Schaubild: Die Daten einer Kundin – Name, Anschrift, IBAN, Tarif – werden von selbst in einen Stromliefervertrag und in ein SEPA-Lastschriftmandat eingetragen. Danach folgt die nächste Kundin.</p>
+      <div class="buehne" id="buehne" aria-hidden="true">
+        <div class="quelle" id="quelle">
+          <p class="quelle-titel"><svg class="icon" aria-hidden="true"><use href="#i-tabelle"/></svg>Kundendaten</p>
+          <dl>
+            <div data-q="name"><dt>Name</dt><dd></dd></div>
+            <div data-q="anschrift"><dt>Anschrift</dt><dd></dd></div>
+            <div data-q="tarif"><dt>Tarif</dt><dd></dd></div>
+            <div data-q="iban"><dt>IBAN</dt><dd></dd></div>
+          </dl>
+        </div>
+        <div class="blatt blatt--vertrag" data-doc="vertrag" data-kurz></div>
+        <div class="blatt blatt--sepa" data-doc="sepa" data-kurz></div>
+        <p class="fertig-marke" id="fertig-marke"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>2 Dokumente fertig</p>
+      </div>
+      <button class="knopf-leise" id="buehne-pause" type="button" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><span>Bewegung anhalten</span>
+      </button>
+      <noscript><p class="hinweis">Die bewegten Vorführungen auf dieser Seite brauchen JavaScript. Alle Texte lesen Sie auch ohne.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── Vorher / Nachher ───────────── -->
+<section class="abschnitt" id="vergleich">
+  <div class="rahmen">
+    <header class="abschnitt-kopf">
+      <p class="dachzeile">Vorher und nachher</p>
+      <h2>Heute tippen Sie ab. Künftig genügt ein Klick.</h2>
+      <p>Die Kundendaten stehen in Schleupen. Der Vertrag ist ein Word-Dokument. Dazwischen sitzt heute ein Mensch und überträgt Feld für Feld – und beim SEPA-Mandat gleich noch einmal. Sehen Sie sich den Unterschied an:</p>
+    </header>
+
+    <div class="rennen" id="rennen">
+      <div class="bahn bahn--hand">
+        <p class="bahn-titel">Von Hand</p>
+        <p class="bahn-unter">ablesen, eintippen, vergleichen</p>
+        <dl class="zaehler">
+          <div><dt>Tasten&shy;anschläge</dt><dd id="z-hand-tasten">0</dd></div>
+          <div><dt>Felder</dt><dd><span id="z-hand-felder">0</span><small> von <span class="z-gesamt">14</span></small></dd></div>
+        </dl>
+        <div class="balken" aria-hidden="true"><span id="b-hand"></span></div>
+        <div class="blatt" data-doc="vertrag" data-kurz aria-hidden="true"></div>
+      </div>
+      <div class="bahn bahn--tool">
+        <p class="bahn-titel">Mit dem Vertragsfüller</p>
+        <p class="bahn-unter">Kundin wählen, erstellen</p>
+        <dl class="zaehler">
+          <div><dt>Klicks</dt><dd id="z-tool-klicks">0</dd></div>
+          <div><dt>Felder</dt><dd><span id="z-tool-felder">0</span><small> von <span class="z-gesamt">14</span></small></dd></div>
+        </dl>
+        <div class="balken" aria-hidden="true"><span id="b-tool"></span></div>
+        <div class="blatt" data-doc="vertrag" data-kurz aria-hidden="true"></div>
+        <p class="auch-fertig" id="auch-fertig" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>SEPA-Mandat gleich mit gefüllt</p>
+      </div>
+    </div>
+
+    <div class="rennen-fuss">
+      <button class="knopf" id="rennen-start" type="button"><svg class="icon" aria-hidden="true"><use href="#i-start"/></svg><span>Vergleich starten</span></button>
+      <p class="rennen-status" id="rennen-status" role="status"></p>
+    </div>
+    <p class="kleingedrucktes">Das ist ein Schaubild, keine Messung. Die linke Seite tippt hier sogar schneller, als ein Mensch es kann – ohne Suchen, ohne Fensterwechsel, ohne Kontrolllesen. Die Zahl der Tastenanschläge ist echt: So viele Zeichen stehen in den Feldern.</p>
+  </div>
+</section>
+
+<!-- ───────────── Ablauf ───────────── -->
+<section class="abschnitt abschnitt--ton" id="ablauf">
+  <div class="rahmen">
+    <header class="abschnitt-kopf">
+      <p class="dachzeile">So geht’s</p>
+      <h2>Drei Schritte. Mehr ist es nicht.</h2>
+    </header>
+    <ol class="schritte">
+      <li class="schritt">
+        <span class="schritt-nr" aria-hidden="true">1</span>
+        <h3>Vorlage wählen</h3>
+        <p>Ihr Stromliefervertrag, Ihr SEPA-Mandat – so, wie Sie sie heute benutzen. Auch mehrere auf einmal.</p>
+      </li>
+      <li class="schritt">
+        <span class="schritt-nr" aria-hidden="true">2</span>
+        <h3>Daten übernehmen</h3>
+        <p>Aus einer Excel-Liste, als kopierter Text aus Schleupen oder kurz eingetippt. Jeden Wert nur ein einziges Mal.</p>
+      </li>
+      <li class="schritt">
+        <span class="schritt-nr" aria-hidden="true">3</span>
+        <h3>Dokumente erstellen</h3>
+        <p>Ein Klick. Die fertigen Dateien öffnen Sie wie gewohnt in Word, lesen sie durch und drucken sie.</p>
+      </li>
+    </ol>
+
+    <div class="arten-kopf">
+      <div>
+        <h3 class="h-mittel">Ihre Vorlagen bleiben, wie sie sind</h3>
+        <p>Der Vertragsfüller findet die Stellen von selbst, an denen etwas eingetragen wird. Er versteht alle üblichen Arten von Feldern:</p>
+      </div>
+    </div>
+    <ul class="arten" id="arten">
+      <li class="art">
+        <div class="art-bild" aria-hidden="true"><span class="vorher mono">{{ Nachname }}</span><svg class="icon art-pfeil"><use href="#i-pfeil"/></svg><span class="nachher">Beispiel</span></div>
+        <h4>Platzhalter</h4>
+        <p>Ein Name in doppelten geschweiften Klammern, einfach in Word an die Stelle geschrieben.</p>
+      </li>
+      <li class="art">
+        <div class="art-bild" aria-hidden="true"><span class="vorher mono">«Anrede»</span><svg class="icon art-pfeil"><use href="#i-pfeil"/></svg><span class="nachher">Frau</span></div>
+        <h4>Seriendruckfelder</h4>
+        <p>Wie in Ihren bestehenden Serienbriefen. Sie werden genau so übernommen.</p>
+      </li>
+      <li class="art">
+        <div class="art-bild" aria-hidden="true"><span class="vorher v-steuer">Tarif wählen</span><svg class="icon art-pfeil"><use href="#i-pfeil"/></svg><span class="nachher">Öko Plus</span></div>
+        <h4>Inhaltssteuerelemente</h4>
+        <p>Die grauen Eingabestellen aus Word: Text, Auswahlliste, Datum.</p>
+      </li>
+      <li class="art">
+        <div class="art-bild" aria-hidden="true"><span class="vorher v-formular"></span><svg class="icon art-pfeil"><use href="#i-pfeil"/></svg><span class="nachher">1ESY1160999999</span></div>
+        <h4>Alte Formularfelder</h4>
+        <p>Auch Vorlagen, die schon viele Jahre im Einsatz sind, funktionieren weiter.</p>
+      </li>
+      <li class="art">
+        <div class="art-bild" aria-hidden="true"><span class="vorher"><span class="kasten"></span> Lastschrift</span><svg class="icon art-pfeil"><use href="#i-pfeil"/></svg><span class="nachher"><span class="kasten kasten--an"></span> Lastschrift</span></div>
+        <h4>Kontrollkästchen</h4>
+        <p>„Ja“ in den Daten setzt das Kreuz, „Nein“ lässt das Kästchen leer.</p>
+      </li>
+      <li class="art">
+        <div class="art-bild" aria-hidden="true"><span class="vorher v-pdf"></span><svg class="icon art-pfeil"><use href="#i-pfeil"/></svg><span class="nachher v-pdf v-pdf--voll">DE02 1203 0000 …</span></div>
+        <h4>PDF-Formulare</h4>
+        <p>Ausfüllbare PDF-Dateien, zum Beispiel das SEPA-Lastschriftmandat.</p>
+      </li>
+    </ul>
+    <p class="randnotiz">Noch gar keine Felder in der Vorlage? Dann schreiben Sie einmal <span class="mono">{{ Nachname }}</span>, <span class="mono">{{ IBAN }}</span> und so weiter an die passenden Stellen. Das dauert wenige Minuten und ist nur einmal nötig.</p>
+  </div>
+</section>
+
+<!-- ───────────── Demo ───────────── -->
+<section class="abschnitt" id="demo">
+  <div class="rahmen rahmen--weit">
+    <header class="abschnitt-kopf">
+      <p class="dachzeile">Ausprobieren</p>
+      <h2>Füllen Sie selbst einen Vertrag aus.</h2>
+      <p>Wählen Sie eine erfundene Kundin, fügen Sie kopierten Text ein oder tippen Sie eigene Werte. Dann füllen Sie beide Dokumente mit einem Klick.</p>
+    </header>
+
+    <div class="demo" id="demo-feld">
+      <div class="demo-steuer">
+        <h3 class="demo-schritt"><span aria-hidden="true">1</span> Daten wählen</h3>
+        <div class="kunden-wahl" id="kunden-wahl" role="group" aria-label="Beispielkunden"></div>
+
+        <details class="klappe" id="klappe-text">
+          <summary><svg class="icon" aria-hidden="true"><use href="#i-klemmbrett"/></svg>Oder: kopierten Text einfügen</summary>
+          <div class="klappe-innen">
+            <label for="einfuege-text">So kann Text aussehen, den Sie aus Schleupen kopiert haben. Sie dürfen ihn ändern.</label>
+            <textarea id="einfuege-text" rows="9" spellcheck="false"></textarea>
+            <button class="knopf knopf--zweit" id="text-uebernehmen" type="button">Werte übernehmen</button>
+          </div>
+        </details>
+
+        <details class="klappe" id="klappe-form">
+          <summary><svg class="icon" aria-hidden="true"><use href="#i-tastatur"/></svg>Oder: Werte selbst eintippen</summary>
+          <div class="klappe-innen">
+            <form class="daten-form" id="daten-form" autocomplete="off" novalidate>
+              <div class="feld feld--kurz"><label for="d-anrede">Anrede</label>
+                <select id="d-anrede" name="anrede"><option value="">–</option><option>Frau</option><option>Herr</option></select></div>
+              <div class="feld"><label for="d-vorname">Vorname</label><input id="d-vorname" name="vorname" type="text"></div>
+              <div class="feld"><label for="d-nachname">Nachname</label><input id="d-nachname" name="nachname" type="text"></div>
+              <div class="feld feld--breit"><label for="d-strasse">Straße und Hausnummer</label><input id="d-strasse" name="strasse" type="text"></div>
+              <div class="feld feld--kurz"><label for="d-plz">PLZ</label><input id="d-plz" name="plz" type="text" inputmode="numeric"></div>
+              <div class="feld"><label for="d-ort">Ort</label><input id="d-ort" name="ort" type="text"></div>
+              <div class="feld"><label for="d-kundennummer">Kundennummer</label><input id="d-kundennummer" name="kundennummer" type="text" inputmode="numeric"></div>
+              <div class="feld"><label for="d-vertragsnummer">Vertragsnummer</label><input id="d-vertragsnummer" name="vertragsnummer" type="text"></div>
+              <div class="feld"><label for="d-zaehler">Zählernummer</label><input id="d-zaehler" name="zaehler" type="text"></div>
+              <div class="feld"><label for="d-tarif">Tarif</label>
+                <select id="d-tarif" name="tarif"><option value="">–</option><option>Öko Basis</option><option>Öko Plus</option><option>Gewerbe</option></select></div>
+              <div class="feld"><label for="d-lieferbeginn">Lieferbeginn</label><input id="d-lieferbeginn" name="lieferbeginn" type="text" placeholder="TT.MM.JJJJ"></div>
+              <div class="feld"><label for="d-abschlag">Abschlag in € im Monat</label><input id="d-abschlag" name="abschlag" type="text" inputmode="decimal"></div>
+              <div class="feld feld--breit"><label for="d-iban">IBAN</label><input id="d-iban" name="iban" type="text" aria-describedby="iban-hinweis">
+                <p class="feld-hinweis" id="iban-hinweis"></p></div>
+              <div class="feld feld--breit"><label for="d-bank">Bank</label><input id="d-bank" name="bank" type="text"></div>
+              <label class="haken-feld"><input id="d-lastschrift" name="lastschrift" type="checkbox"><span>SEPA-Lastschrift</span></label>
+              <label class="haken-feld"><input id="d-papier" name="papier" type="checkbox"><span>Rechnung per Post</span></label>
+            </form>
+          </div>
+        </details>
+
+        <h3 class="demo-schritt"><span aria-hidden="true">2</span> Dokumente erstellen</h3>
+        <button class="knopf knopf--gross" id="demo-fuellen" type="button"><span>Beide Dokumente füllen</span></button>
+        <p class="demo-status" id="demo-status" role="status"></p>
+        <button class="knopf-leise" id="demo-leeren" type="button" hidden><svg class="icon" aria-hidden="true"><use href="#i-nochmal"/></svg><span>Vorlagen wieder leeren</span></button>
+      </div>
+
+      <div class="demo-blaetter">
+        <figure class="demo-blatt">
+          <figcaption><span class="etikett etikett--word">Word-Vorlage</span> Stromliefervertrag</figcaption>
+          <div class="blatt" data-doc="vertrag"></div>
+        </figure>
+        <figure class="demo-blatt">
+          <figcaption><span class="etikett etikett--pdf">PDF-Formular</span> SEPA-Lastschriftmandat</figcaption>
+          <div class="blatt" data-doc="sepa"></div>
+        </figure>
+      </div>
+    </div>
+    <p class="kleingedrucktes">Diese Vorschau zeigt das Prinzip mit erfundenen Daten. Das richtige Programm schreibt die Werte in Ihre echten Word- und PDF-Dateien. Was Sie hier eintippen, bleibt in Ihrem Browser und wird nirgendwohin geschickt.</p>
+  </div>
+</section>
+
+<!-- ───────────── Datenquellen ───────────── -->
+<section class="abschnitt abschnitt--ton" id="daten">
+  <div class="rahmen">
+    <header class="abschnitt-kopf">
+      <p class="dachzeile">Datenquellen</p>
+      <h2>Woher kommen die Daten?</h2>
+      <p>Drei Wege funktionieren sofort, ohne dass an Ihrem Schleupen-System etwas geändert wird. Der vierte ist der bequemste – ihn richten wir zusammen mit Ihrer IT ein.</p>
+    </header>
+
+    <div class="quellen">
+      <article class="karte">
+        <p class="stand stand--ok">Funktioniert heute</p>
+        <svg class="icon karte-icon" aria-hidden="true"><use href="#i-tabelle"/></svg>
+        <h3>Excel- oder CSV-Liste</h3>
+        <p>Eine Zeile je Kundin oder Kunde, zum Beispiel ein Export. Sie suchen die Zeile heraus – oder lassen gleich für jede Zeile ein Dokument erstellen.</p>
+      </article>
+      <article class="karte">
+        <p class="stand stand--ok">Funktioniert heute</p>
+        <svg class="icon karte-icon" aria-hidden="true"><use href="#i-klemmbrett"/></svg>
+        <h3>Kopierter Text</h3>
+        <p>In Schleupen markieren, kopieren, im Vertragsfüller einfügen. Zeilen wie „Nachname: Beispiel“ erkennt das Programm von selbst.</p>
+      </article>
+      <article class="karte">
+        <p class="stand stand--ok">Funktioniert heute</p>
+        <svg class="icon karte-icon" aria-hidden="true"><use href="#i-tastatur"/></svg>
+        <h3>Eintippen</h3>
+        <p>Wenn es schnell gehen soll: jeden Wert einmal eintippen. Er landet an allen passenden Stellen in allen Dokumenten.</p>
+      </article>
+      <article class="karte karte--naechster">
+        <p class="stand stand--offen">Nächster Schritt mit Ihrer IT</p>
+        <svg class="icon karte-icon" aria-hidden="true"><use href="#i-stecker"/></svg>
+        <h3>Direkt aus Schleupen.CS</h3>
+        <p>Kundennummer eingeben – und Name, Anschrift, Bankverbindung, E-Mail und Telefon kommen direkt aus Schleupen.CS.</p>
+        <ul class="klar-liste">
+          <li>Diese Anbindung ist gebaut, aber bisher nur an einem nachgebauten Testserver geprüft – noch nicht an einem echten Schleupen.CS.</li>
+          <li>Sie braucht einen Zugang, den Ihre IT freigibt.</li>
+          <li>Vertragsdaten wie Tarif, Lieferbeginn und Zählernummer kommen vorerst weiter aus der Liste.</li>
+        </ul>
+      </article>
+    </div>
+
+    <h3 class="h-mittel abstand-oben">Zwei Ausführungen</h3>
+    <div class="ausfuehrungen">
+      <article class="karte">
+        <p class="stand stand--neutral">Ohne Installation</p>
+        <h4>Die Klick-Version</h4>
+        <p>Eine einzige Datei. Doppelklick, und das Programm öffnet sich im Browser – ohne Installation und ohne Internet.</p>
+        <ul class="haken-liste haken-liste--eng">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>füllt Word-Vorlagen, auch mehrere auf einmal</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Daten aus Excel-Liste, kopiertem Text oder von Hand</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>prüft die IBAN und zeigt leere Felder an, bevor das Dokument entsteht</li>
+        </ul>
+      </article>
+      <article class="karte">
+        <p class="stand stand--neutral">Richtet Ihre IT ein</p>
+        <h4>Die große Ausführung</h4>
+        <p>Ein Programm, das Ihre IT einmal installiert. Gedacht für alles, was über den einzelnen Vertrag hinausgeht.</p>
+        <ul class="haken-liste haken-liste--eng">
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>füllt zusätzlich PDF-Formulare</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>erstellt ganze Stapel: ein Dokument je Zeile der Liste</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>lässt sich an Schleupen.CS anbinden (nächster Schritt mit Ihrer IT)</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── Rechner ───────────── -->
+<section class="abschnitt" id="rechner">
+  <div class="rahmen">
+    <header class="abschnitt-kopf">
+      <p class="dachzeile">Zeit-Rechner</p>
+      <h2>Wie viel Zeit steckt bei Ihnen im Abtippen?</h2>
+      <p>Wir kennen Ihre Zahlen nicht – Sie schon. Stellen Sie die vier Werte so ein, wie es bei Ihnen ist. Die Voreinstellung ist nur ein Beispiel.</p>
+    </header>
+
+    <div class="rechner">
+      <form class="rechner-eingabe" id="rechner-form" novalidate>
+        <div class="regler">
+          <label for="r-vertraege">Verträge pro Woche</label>
+          <div class="regler-zeile">
+            <button type="button" class="rund" data-fuer="r-vertraege" data-schritt="-1" aria-label="Verträge pro Woche: einen weniger"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+            <input id="r-vertraege" type="number" inputmode="numeric" min="1" max="300" step="1" value="15">
+            <button type="button" class="rund" data-fuer="r-vertraege" data-schritt="1" aria-label="Verträge pro Woche: einen mehr"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          </div>
+          <input type="range" min="1" max="100" step="1" value="15" data-fuer="r-vertraege" aria-label="Verträge pro Woche, Schieberegler">
+        </div>
+        <div class="regler">
+          <label for="r-hand">Minuten je Vertrag von Hand <small>Abtippen und Kontrollieren – Ihre Schätzung</small></label>
+          <div class="regler-zeile">
+            <button type="button" class="rund" data-fuer="r-hand" data-schritt="-1" aria-label="Minuten von Hand: eine weniger"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+            <input id="r-hand" type="number" inputmode="decimal" min="1" max="60" step="1" value="8">
+            <button type="button" class="rund" data-fuer="r-hand" data-schritt="1" aria-label="Minuten von Hand: eine mehr"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          </div>
+          <input type="range" min="1" max="30" step="1" value="8" data-fuer="r-hand" aria-label="Minuten je Vertrag von Hand, Schieberegler">
+        </div>
+        <div class="regler">
+          <label for="r-tool">Minuten je Vertrag mit dem Vertragsfüller <small>Daten übernehmen und durchlesen – eine Annahme</small></label>
+          <div class="regler-zeile">
+            <button type="button" class="rund" data-fuer="r-tool" data-schritt="-1" aria-label="Minuten mit dem Vertragsfüller: eine weniger"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+            <input id="r-tool" type="number" inputmode="decimal" min="0" max="60" step="1" value="2">
+            <button type="button" class="rund" data-fuer="r-tool" data-schritt="1" aria-label="Minuten mit dem Vertragsfüller: eine mehr"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          </div>
+          <input type="range" min="0" max="30" step="1" value="2" data-fuer="r-tool" aria-label="Minuten je Vertrag mit dem Vertragsfüller, Schieberegler">
+        </div>
+        <div class="regler">
+          <label for="r-wochen">Arbeitswochen im Jahr</label>
+          <div class="regler-zeile">
+            <button type="button" class="rund" data-fuer="r-wochen" data-schritt="-1" aria-label="Arbeitswochen: eine weniger"><svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg></button>
+            <input id="r-wochen" type="number" inputmode="numeric" min="1" max="52" step="1" value="46">
+            <button type="button" class="rund" data-fuer="r-wochen" data-schritt="1" aria-label="Arbeitswochen: eine mehr"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          </div>
+          <input type="range" min="30" max="52" step="1" value="46" data-fuer="r-wochen" aria-label="Arbeitswochen im Jahr, Schieberegler">
+        </div>
+      </form>
+
+      <div class="rechner-ergebnis">
+        <p class="erg-titel">Mit diesen Annahmen sparen Sie</p>
+        <p class="erg-gross"><strong id="e-jahr">69</strong> <span>Stunden im Jahr</span></p>
+        <p class="erg-zeile" id="e-zeile">Das sind 1 Std. 30 Min. jede Woche – oder rund 8,6 Arbeitstage im Jahr.</p>
+        <p class="sr-only" id="e-vorlesen" role="status"></p>
+        <div class="vergleichs-balken" aria-hidden="true">
+          <div class="vb"><span class="vb-name">Von Hand</span><span class="vb-spur"><span class="vb-fuell vb-fuell--hand" id="vb-hand"></span></span><span class="vb-wert" id="vb-hand-wert">92 Std.</span></div>
+          <div class="vb"><span class="vb-name">Mit Vertragsfüller</span><span class="vb-spur"><span class="vb-fuell vb-fuell--tool" id="vb-tool"></span></span><span class="vb-wert" id="vb-tool-wert">23 Std.</span></div>
+        </div>
+        <p class="rechenweg" id="e-rechenweg">15 Verträge × (8 − 2) Minuten × 46 Wochen = 4.140 Minuten = 69 Stunden</p>
+        <p class="kleingedrucktes">Eine Beispielrechnung mit Ihren eigenen Annahmen, keine Messung und keine Zusage. Ein Arbeitstag ist mit 8 Stunden gerechnet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── Sicherheit ───────────── -->
+<section class="abschnitt abschnitt--dunkel" id="sicherheit">
+  <div class="rahmen">
+    <header class="abschnitt-kopf">
+      <p class="dachzeile">Datenschutz</p>
+      <h2>Ihre Kundendaten bleiben im Haus.</h2>
+      <p>Der Vertragsfüller ist kein Dienst im Internet. Er läuft auf Ihrem eigenen Rechner – dort, wo Ihre Vorlagen und Ihre Daten ohnehin liegen.</p>
+    </header>
+
+    <div class="haus" role="img" aria-label="Schaubild: Kundendaten, Vertragsfüller und fertige Dokumente liegen alle innerhalb Ihres Stadtwerks. Es gibt keine Verbindung zu einem Server im Internet.">
+      <div class="haus-innen">
+        <p class="haus-titel">Ihr Stadtwerk</p>
+        <div class="haus-kette">
+          <div class="knoten"><strong>Kundendaten</strong><small>Schleupen, Excel-Liste</small></div>
+          <svg class="icon kette-pfeil"><use href="#i-pfeil"/></svg>
+          <div class="knoten knoten--tool"><strong>Vertragsfüller</strong><small>auf Ihrem Rechner</small></div>
+          <svg class="icon kette-pfeil"><use href="#i-pfeil"/></svg>
+          <div class="knoten"><strong>Fertige Dokumente</strong><small>Word, PDF</small></div>
+        </div>
+      </div>
+      <div class="haus-aussen">
+        <svg class="icon"><use href="#i-offline"/></svg>
+        <p><strong>Internet</strong><br>keine Verbindung nötig</p>
+      </div>
+    </div>
+
+    <ul class="sicher-liste">
+      <li><svg class="icon" aria-hidden="true"><use href="#i-schloss"/></svg><div><h3>Kein Hochladen, kein Konto</h3><p>Es gibt keinen fremden Server, zu dem etwas geschickt wird. Sie brauchen keine Anmeldung bei einem Anbieter.</p></div></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-offline"/></svg><div><h3>Läuft ohne Internet</h3><p>Die Klick-Version arbeitet auch, wenn der Rechner gar nicht mit dem Internet verbunden ist.</p></div></li>
+      <li><svg class="icon" aria-hidden="true"><use href="#i-auge-zu"/></svg><div><h3>Merkt sich keine Kundendaten</h3><p>Die Klick-Version merkt sich nur, welche Vorlagen Sie zuletzt benutzt haben. Eingetragene Kundendaten speichert sie nicht.</p></div></li>
+    </ul>
+    <p class="kleingedrucktes">Ob das für Ihr Haus datenschutzrechtlich genügt, beurteilt Ihre Datenschutzbeauftragte oder Ihr Datenschutzbeauftragter. Diese Seite liefert dafür die Fakten, keine Rechtsberatung.</p>
+  </div>
+</section>
+
+<!-- ───────────── Fragen ───────────── -->
+<section class="abschnitt" id="fragen">
+  <div class="rahmen rahmen--schmal">
+    <header class="abschnitt-kopf">
+      <p class="dachzeile">Häufige Fragen</p>
+      <h2>Was Sie wahrscheinlich wissen möchten</h2>
+    </header>
+
+    <div class="fragen">
+      <details class="frage" open>
+        <summary>Ist das sicher? Wohin gehen unsere Kundendaten?</summary>
+        <div class="antwort">
+          <p>Nirgendwohin. Das Programm läuft auf Ihrem Rechner und schickt keine Daten ins Internet. Die fertigen Dokumente liegen dort, wo Sie sie speichern.</p>
+          <p>Bei der direkten Anbindung spricht das Programm ausschließlich mit Ihrem eigenen Schleupen.CS-Server in Ihrem Netz.</p>
+        </div>
+      </details>
+      <details class="frage">
+        <summary>Was braucht unsere IT?</summary>
+        <div class="antwort">
+          <p><strong>Für die Klick-Version:</strong> nichts. Sie ist eine einzelne Datei und läuft in einem aktuellen Browser.</p>
+          <p><strong>Für die große Ausführung:</strong> einen Rechner mit Python (Version 3.10 oder neuer).</p>
+          <p><strong>Für die direkte Anbindung an Schleupen.CS:</strong></p>
+          <ul>
+            <li>die Adresse Ihres Schleupen.CS-Servers,</li>
+            <li>den Namen des Mandanten,</li>
+            <li>eine Anmeldung mit Leserecht auf Personendaten – die normale Windows-Anmeldung oder ein eigener Dienstzugang (OIDC).</li>
+          </ul>
+          <p>Das Programm liest Personendaten nur. Es ändert nichts in Schleupen.</p>
+        </div>
+      </details>
+      <details class="frage">
+        <summary>Müssen wir unsere Vorlagen neu bauen?</summary>
+        <div class="antwort">
+          <p>Nein. Haben Ihre Vorlagen schon Seriendruckfelder, Formularfelder oder Inhaltssteuerelemente, werden diese erkannt.</p>
+          <p>Haben sie noch keine Felder, schreiben Sie einmal Platzhalter wie <span class="mono">{{ Nachname }}</span> an die passenden Stellen. Text, Aufbau und Aussehen Ihrer Vorlage bleiben unverändert.</p>
+        </div>
+      </details>
+      <details class="frage">
+        <summary>Was passiert, wenn Daten fehlen oder falsch sind?</summary>
+        <div class="antwort">
+          <p>Bevor ein Dokument entsteht, zeigt das Programm an, welche Felder leer bleiben würden. Sie entscheiden dann: erst ergänzen oder trotzdem erstellen.</p>
+          <p>Die Klick-Version prüft außerdem, ob eine IBAN gültig ist – ein Zahlendreher fällt sofort auf.</p>
+        </div>
+      </details>
+      <details class="frage">
+        <summary>Geht das auch ohne Zugang zu Schleupen?</summary>
+        <div class="antwort">
+          <p>Ja. Mit einer Excel-Liste, mit kopiertem Text oder mit eingetippten Werten arbeitet das Programm sofort. An Ihrem Schleupen-System muss dafür nichts geändert oder freigegeben werden.</p>
+        </div>
+      </details>
+      <details class="frage">
+        <summary>Können wir die fertigen Dokumente noch ändern?</summary>
+        <div class="antwort">
+          <p>Ja. Aus einer Word-Vorlage wird eine ganz normale Word-Datei, die Sie öffnen, ändern und drucken können. Ein PDF-Formular bleibt ausfüllbar – oder wird auf Wunsch so gespeichert, dass sich nichts mehr ändern lässt.</p>
+        </div>
+      </details>
+      <details class="frage">
+        <summary>Wie weit ist das Programm wirklich?</summary>
+        <div class="antwort">
+          <p><strong>Fertig und geprüft:</strong> das Erkennen und Füllen der Felder in Word-Vorlagen und PDF-Formularen, mit Beispielvorlagen und vielen automatischen Prüfungen.</p>
+          <p><strong>Gebaut, aber noch nicht im Echtbetrieb erprobt:</strong> die direkte Anbindung an Schleupen.CS. Sie wurde bisher nur an einem nachgebauten Testserver geprüft.</p>
+          <p><strong>Noch offen:</strong> der Test an Ihren Arbeitsplätzen, mit Ihrem Word und Ihren eigenen Vorlagen. Genau das ist der nächste Schritt.</p>
+        </div>
+      </details>
+      <details class="frage">
+        <summary>Ist das ein Produkt von Schleupen?</summary>
+        <div class="antwort">
+          <p>Nein. Der Vertragsfüller ist ein unabhängiges Werkzeug. Es arbeitet mit Daten aus Schleupen.CS, stammt aber nicht von der Schleupen SE und ist nicht von ihr geprüft oder freigegeben.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── Nächster Schritt ───────────── -->
+<section class="abschnitt abschnitt--akzent" id="start">
+  <div class="rahmen">
+    <header class="abschnitt-kopf">
+      <p class="dachzeile">Nächster Schritt</p>
+      <h2>Probieren wir es mit einer Ihrer Vorlagen.</h2>
+      <p>Kein großes Projekt, kein Risiko: eine Vorlage, ein Arbeitsplatz, echte Verträge. Danach wissen Sie, ob es Ihnen Arbeit abnimmt.</p>
+    </header>
+    <ol class="weg">
+      <li><span class="weg-nr" aria-hidden="true">1</span><div><h3>Eine Vorlage aussuchen</h3><p>Am besten die, die Sie am häufigsten ausfüllen – etwa den Stromliefervertrag.</p></div></li>
+      <li><span class="weg-nr" aria-hidden="true">2</span><div><h3>Gemeinsam einrichten</h3><p>Wir sehen uns die Vorlage zusammen an und setzen die Felder. Danach füllen Sie den ersten Vertrag.</p></div></li>
+      <li><span class="weg-nr" aria-hidden="true">3</span><div><h3>Im Alltag ausprobieren</h3><p>Sie nutzen das Programm für die nächsten Verträge und sagen, was noch fehlt.</p></div></li>
+    </ol>
+    <div class="aufruf">
+      <div>
+        <h3>So geht es weiter</h3>
+        <p>Antworten Sie einfach auf die Nachricht, mit der Sie diesen Link bekommen haben – oder sprechen Sie Ihren Ansprechpartner direkt an. Ein Satz genügt: „Wir möchten das ausprobieren.“</p>
+      </div>
+      <div class="aufruf-knoepfe">
+        <button class="knopf knopf--hell" id="link-kopieren" type="button"><svg class="icon" aria-hidden="true"><use href="#i-kette"/></svg><span>Link für Kollegen und IT kopieren</span></button>
+        <p class="kopiert" id="kopiert" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── Ideen ───────────── -->
+<section class="abschnitt ideen-abschnitt" id="ideen">
+  <div class="rahmen">
+    <header class="abschnitt-kopf">
+      <p class="dachzeile"><svg class="icon" aria-hidden="true"><use href="#i-idee"/></svg>Ideenwerkstatt</p>
+      <h2>Was sich außerdem automatisieren ließe</h2>
+      <p><strong>Alles in diesem Bereich sind Ideen – keine fertigen Programme.</strong> Sie zeigen, wo im Büro eines Stadtwerks noch Handarbeit steckt, die sich einsparen ließe. Was davon für Sie zählt, bestimmen Sie.</p>
+    </header>
+
+    <div class="umschalter umschalter--frei" id="ideen-filter" role="group" aria-label="Ideen eingrenzen" hidden>
+      <button type="button" data-kat="alle" aria-pressed="true">Alle Ideen</button>
+      <button type="button" data-kat="schleupen" aria-pressed="false">Rund um Schleupen</button>
+      <button type="button" data-kat="buero" aria-pressed="false">Andere Büroarbeit</button>
+    </div>
+
+    <ul class="ideen" id="ideen-liste">
+      <li class="idee" data-kat="schleupen">
+        <p class="etikett etikett--idee">Idee</p>
+        <h3>Serienbriefe auf Knopfdruck</h3>
+        <dl>
+          <div><dt>Problem</dt><dd>Preisänderung, Tarifwechsel, neue Bedingungen: hunderte Briefe mit persönlicher Anrede und Anschrift.</dd></div>
+          <div><dt>Das Tool</dt><dd>nimmt eine Kundenliste und Ihre Briefvorlage und erstellt je Kunde einen fertigen Brief – zum Drucken oder als PDF.</dd></div>
+          <div><dt>Nutzen</dt><dd>Kein Kopieren von Adressen, alle Briefe einheitlich. Die Grundlage dafür steckt schon im Vertragsfüller.</dd></div>
+        </dl>
+      </li>
+      <li class="idee" data-kat="schleupen">
+        <p class="etikett etikett--idee">Idee</p>
+        <h3>Abschlags- und Zählerstand-Schreiben</h3>
+        <dl>
+          <div><dt>Problem</dt><dd>Jedes Jahr dieselben Schreiben: neuer Abschlag, Bitte um den Zählerstand, Erinnerung.</dd></div>
+          <div><dt>Das Tool</dt><dd>füllt die Schreiben mit den aktuellen Werten und erinnert nur die, die noch nicht geantwortet haben.</dd></div>
+          <div><dt>Nutzen</dt><dd>Wiederkehrende Post läuft durch, ohne dass jemand Listen abgleicht.</dd></div>
+        </dl>
+      </li>
+      <li class="idee" data-kat="schleupen">
+        <p class="etikett etikett--idee">Idee</p>
+        <h3>Stammdaten prüfen</h3>
+        <dl>
+          <div><dt>Problem</dt><dd>Eine falsche IBAN, eine fehlende E-Mail-Adresse oder ein doppelter Kunde fallen erst auf, wenn die Lastschrift platzt.</dd></div>
+          <div><dt>Das Tool</dt><dd>geht eine Liste durch und meldet Auffälliges: ungültige IBAN, PLZ passt nicht zum Ort, leere Pflichtfelder, Dubletten.</dd></div>
+          <div><dt>Nutzen</dt><dd>Fehler finden, bevor sie Rückfragen und Rücklastschriften verursachen.</dd></div>
+        </dl>
+      </li>
+      <li class="idee" data-kat="schleupen">
+        <p class="etikett etikett--idee">Idee</p>
+        <h3>Vertragsdaten direkt aus Schleupen</h3>
+        <dl>
+          <div><dt>Problem</dt><dd>Tarif, Lieferbeginn und Zählernummer kommen heute noch aus einer Liste.</dd></div>
+          <div><dt>Das Tool</dt><dd>holt auch diese Angaben aus Schleupen.CS. Dafür braucht es die Beschreibung der Vertragsdienste von Ihrer IT.</dd></div>
+          <div><dt>Nutzen</dt><dd>Die Kundennummer genügt – der ganze Vertrag füllt sich von allein.</dd></div>
+        </dl>
+      </li>
+      <li class="idee" data-kat="schleupen">
+        <p class="etikett etikett--idee">Idee</p>
+        <h3>Die Mappe für Ein- und Umzug</h3>
+        <dl>
+          <div><dt>Problem</dt><dd>Für jeden neuen Kunden entstehen Begrüßungsschreiben, Vertrag, SEPA-Mandat und Preisblatt einzeln.</dd></div>
+          <div><dt>Das Tool</dt><dd>erstellt alles in einem Durchgang, in der richtigen Reihenfolge, als eine Datei.</dd></div>
+          <div><dt>Nutzen</dt><dd>Nichts wird vergessen, und der Kunde bekommt alles auf einmal.</dd></div>
+        </dl>
+      </li>
+      <li class="idee" data-kat="schleupen">
+        <p class="etikett etikett--idee">Idee</p>
+        <h3>Ablage von selbst</h3>
+        <dl>
+          <div><dt>Problem</dt><dd>Fertige Dokumente müssen umbenannt und in den richtigen Ordner gelegt werden.</dd></div>
+          <div><dt>Das Tool</dt><dd>benennt jede Datei nach festem Muster – Kundennummer, Vertragsnummer, Datum – und legt sie am richtigen Ort ab.</dd></div>
+          <div><dt>Nutzen</dt><dd>Jeder findet jedes Dokument wieder, auch in zwei Jahren.</dd></div>
+        </dl>
+      </li>
+      <li class="idee" data-kat="buero">
+        <p class="etikett etikett--idee">Idee</p>
+        <h3>Kundenanfragen vorsortieren</h3>
+        <dl>
+          <div><dt>Problem</dt><dd>Im Sammelpostfach liegt alles durcheinander: Umzug, Zählerstand, Abschlag ändern, Beschwerde.</dd></div>
+          <div><dt>Das Tool</dt><dd>sortiert eingehende E-Mails nach Anliegen, hebt Dringendes hervor und schlägt einen Antwortbaustein vor. Ein Mensch entscheidet.</dd></div>
+          <div><dt>Nutzen</dt><dd>Kunden bekommen schneller Antwort, und nichts bleibt liegen.</dd></div>
+        </dl>
+      </li>
+      <li class="idee" data-kat="buero">
+        <p class="etikett etikett--idee">Idee</p>
+        <h3>Papierformulare ersetzen</h3>
+        <dl>
+          <div><dt>Problem</dt><dd>Kunden drucken ein Formular aus, füllen es von Hand aus und schicken ein Foto. Jemand tippt alles ab.</dd></div>
+          <div><dt>Das Tool</dt><dd>wird ein Formular zum Ausfüllen am Bildschirm. Die Angaben kommen sauber als Liste an – bereit für den Vertragsfüller.</dd></div>
+          <div><dt>Nutzen</dt><dd>Kein Abtippen, keine unleserliche Handschrift.</dd></div>
+        </dl>
+      </li>
+      <li class="idee" data-kat="buero">
+        <p class="etikett etikett--idee">Idee</p>
+        <h3>Zählerstände vom Foto</h3>
+        <dl>
+          <div><dt>Problem</dt><dd>Kunden schicken Fotos ihres Zählers. Jemand liest die Zahl ab und tippt sie ein.</dd></div>
+          <div><dt>Das Tool</dt><dd>liest den Stand aus dem Foto, vergleicht ihn mit dem Vorjahr und markiert, was unplausibel aussieht.</dd></div>
+          <div><dt>Nutzen</dt><dd>Weniger Tipparbeit in der Ablesezeit, Auffälliges geht nicht unter.</dd></div>
+        </dl>
+      </li>
+      <li class="idee" data-kat="buero">
+        <p class="etikett etikett--idee">Idee</p>
+        <h3>Berichte auf Knopfdruck</h3>
+        <dl>
+          <div><dt>Problem</dt><dd>Jeden Monat dieselben Zahlen aus mehreren Listen zusammensuchen: neue Verträge, Kündigungen, offene Vorgänge.</dd></div>
+          <div><dt>Das Tool</dt><dd>liest die Listen ein und schreibt den Bericht in Ihre gewohnte Vorlage.</dd></div>
+          <div><dt>Nutzen</dt><dd>Der Bericht ist in Minuten fertig und sieht jeden Monat gleich aus.</dd></div>
+        </dl>
+      </li>
+      <li class="idee" data-kat="buero">
+        <p class="etikett etikett--idee">Idee</p>
+        <h3>Fristen im Blick</h3>
+        <dl>
+          <div><dt>Problem</dt><dd>Vertragsende, Preisgarantie, Zählerwechsel: Die Termine stehen in Listen, an die niemand täglich denkt.</dd></div>
+          <div><dt>Das Tool</dt><dd>schickt jede Woche eine kurze Übersicht: Was läuft in den nächsten Wochen ab?</dd></div>
+          <div><dt>Nutzen</dt><dd>Sie handeln rechtzeitig statt im Nachhinein.</dd></div>
+        </dl>
+      </li>
+    </ul>
+    <p class="randnotiz">Welche Arbeit kostet bei Ihnen die meisten Nerven? Sagen Sie es Ihrem Ansprechpartner. Oft ist die Lösung kleiner, als man denkt.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="fuss">
+  <div class="rahmen fuss-innen">
+    <p class="marke marke--fuss"><svg class="marke-bild" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="3" width="26" height="34" rx="4" class="mb-blatt"/><rect x="12" y="10" width="16" height="3" rx="1.5" class="mb-zeile"/><rect x="12" y="17" width="16" height="5" rx="2" class="mb-marker"/><rect x="12" y="26" width="10" height="3" rx="1.5" class="mb-zeile"/></svg><span>Vertragsfüller</span></p>
+    <ul class="fuss-liste">
+      <li>Der Vertragsfüller ist ein unabhängiges Werkzeug und kein Produkt der Schleupen SE. „Schleupen.CS“ wird hier nur genannt, um zu beschreiben, mit welchem System das Werkzeug zusammenarbeitet.</li>
+      <li>Alle Namen, Anschriften, Kontodaten und Nummern auf dieser Seite sind erfunden.</li>
+      <li>Diese Seite setzt keine Cookies und lädt nichts von anderen Servern nach. In Ihrem Browser wird nur gemerkt, ob Sie die helle oder die dunkle Ansicht gewählt haben.</li>
+    </ul>
+    <p><a href="#oben">Zurück zum Seitenanfang</a></p>
+  </div>
+</footer>
+
+<!-- Vorlagen für die Schaubilder -->
+<template id="tpl-vertrag">
+  <div class="papier">
+    <p class="papier-firma">Stadtwerke Beispielstadt GmbH</p>
+    <p class="papier-titel">Stromliefervertrag</p>
+    <dl class="papier-zeilen">
+      <div><dt>Anrede</dt><dd><span class="f" data-f="anrede" data-art="merge" data-ph="«Anrede»"></span></dd></div>
+      <div><dt>Vorname</dt><dd><span class="f" data-f="vorname" data-art="merge" data-ph="«Vorname»"></span></dd></div>
+      <div><dt>Nachname</dt><dd><span class="f" data-f="nachname" data-art="ph" data-ph="{{ Nachname }}"></span></dd></div>
+      <div><dt>Straße, Nr.</dt><dd><span class="f" data-f="strasse" data-art="ph" data-ph="{{ Strasse }}"></span></dd></div>
+      <div><dt>PLZ, Ort</dt><dd><span class="f" data-f="plz" data-art="ph" data-ph="{{ PLZ }}"></span> <span class="f" data-f="ort" data-art="ph" data-ph="{{ Ort }}"></span></dd></div>
+      <div data-lang><dt>Kundennummer</dt><dd><span class="f" data-f="kundennummer" data-art="ph" data-ph="{{ Kundennummer }}"></span></dd></div>
+      <div><dt>Zählernummer</dt><dd><span class="f" data-f="zaehler" data-art="form" data-ph=""></span></dd></div>
+      <div><dt>Tarif</dt><dd><span class="f" data-f="tarif" data-art="steuer" data-ph="Tarif wählen"></span></dd></div>
+      <div><dt>Lieferbeginn</dt><dd><span class="f" data-f="lieferbeginn" data-art="ph" data-ph="{{ Lieferbeginn }}"></span></dd></div>
+      <div><dt>Abschlag</dt><dd><span class="f" data-f="abschlag" data-art="ph" data-ph="{{ Abschlag }}"></span> € monatlich</dd></div>
+      <div><dt>Zahlung</dt><dd><span class="f" data-f="lastschrift" data-art="haken"><span class="kasten"></span></span> SEPA-Lastschrift</dd></div>
+      <div><dt>Kontoinhaber</dt><dd><span class="f" data-f="kontoinhaber" data-art="ph" data-ph="{{ Kontoinhaber }}"></span></dd></div>
+      <div><dt>IBAN</dt><dd><span class="f" data-f="iban" data-art="steuer" data-ph="IBAN eingeben"></span></dd></div>
+      <div data-lang><dt>Rechnung</dt><dd><span class="f" data-f="papier" data-art="haken"><span class="kasten"></span></span> per Post</dd></div>
+    </dl>
+    <p class="papier-fuss">Beispielstadt, den <span class="f" data-f="datum" data-art="ph" data-ph="{{ Datum }}"></span></p>
+    <div class="papier-unterschrift" data-lang><span>Kunde</span><span>Lieferant</span></div>
+  </div>
+</template>
+
+<template id="tpl-sepa">
+  <div class="papier papier--pdf">
+    <p class="papier-firma">Stadtwerke Beispielstadt GmbH</p>
+    <p class="papier-titel">SEPA-Lastschriftmandat</p>
+    <dl class="papier-zeilen papier-zeilen--pdf">
+      <div><dt>Mandatsreferenz</dt><dd><span class="f" data-f="vertragsnummer" data-art="pdf" data-ph=""></span></dd></div>
+      <div><dt>Kontoinhaber</dt><dd><span class="f" data-f="kontoinhaber" data-art="pdf" data-ph=""></span></dd></div>
+      <div data-lang><dt>Straße und Hausnummer</dt><dd><span class="f" data-f="strasse" data-art="pdf" data-ph=""></span></dd></div>
+      <div data-lang><dt>PLZ und Ort</dt><dd><span class="f" data-f="plz_ort" data-art="pdf" data-ph=""></span></dd></div>
+      <div><dt>IBAN</dt><dd><span class="f" data-f="iban" data-art="pdf" data-ph=""></span></dd></div>
+      <div data-lang><dt>Bank</dt><dd><span class="f" data-f="bank" data-art="pdf" data-ph=""></span></dd></div>
+      <div data-lang><dt>Ort, Datum</dt><dd><span class="f" data-f="ort_datum" data-art="pdf" data-ph=""></span></dd></div>
+    </dl>
+    <p class="papier-fuss" data-lang><span class="f" data-f="lastschrift" data-art="haken"><span class="kasten"></span></span> Ich ermächtige den Zahlungsempfänger, Zahlungen von meinem Konto mittels Lastschrift einzuziehen.</p>
+  </div>
+</template>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
